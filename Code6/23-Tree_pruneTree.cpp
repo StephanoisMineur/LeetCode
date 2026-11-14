@@ -30,7 +30,8 @@ TreeNode* pruneTree(TreeNode* root) {
     return root;
 }
 // 后序遍历典型问题。删除一个结点的必要条件是，该结点值为0，且其左右孩子均为空指针
-// 由于是后续遍历，所以到指定结点root时，其孩子必定已经被删减过，不存在孩子有值但本层为0需要删减的情况
+// 由于是后续遍历，所以到指定结点root时，其孩子必定已经被删减过
+// 不存在孩子有值但本层为0需要删减的情况
 TreeNode* pruneTree1(TreeNode* root) {
   if (!root)
     return root;

@@ -1,8 +1,8 @@
 #include "head.h"
 
 /* 919. 完全二叉树插入器
-完全二叉树
-是每一层（除最后一层外）都是完全填充（即，节点数达到最大）的，并且所有的节点都尽可能地集中在左侧。
+完全二叉树 是每一层（除最后一层外）都是完全填充（即，节点数达到最大）的，
+并且所有的节点都尽可能地集中在左侧。
 设计一种算法，将一个新节点插入到一棵完全二叉树中，并在插入后保持其完整。
 实现 CBTInserter1类:
     CBTInserter(TreeNode root) 使用头节点为 root 的给定树初始化该数据结构；
@@ -120,8 +120,10 @@ class CBTInserter1 {
   TreeNode* root;
 };
 
-// 传统做法，使用BFS或DFS遍历全树，额外一个candidate队列保存所有可以插入的结点，即其无左、右孩子均无，或无右孩子
-// 注意insert()函数中，不仅插入了新结点，同时该新结点，亦为后续可被插入的父节点之一。要更新candidates
+// 传统做法，使用BFS或DFS遍历全树，
+// 额外一个candidate队列保存所有可以插入的结点，即其无左、右孩子均无，或无右孩子
+// 注意insert()函数中，不仅插入了新结点
+// 同时该新结点，亦为后续可被插入的父节点之一。要更新candidates
 class CBTInserter2 {
  public:
   CBTInserter2(TreeNode* root) {

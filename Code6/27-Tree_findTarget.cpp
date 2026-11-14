@@ -1,8 +1,8 @@
 #include "head.h"
 
 /* 653. 两数之和 IV - 输入二叉搜索树
-给定一个二叉搜索树 root 和一个目标结果
-k，如果二叉搜索树中存在两个元素且它们的和等于给定的目标结果，则返回 true。
+给定一个二叉搜索树 root 和一个目标结果 k，
+如果二叉搜索树中存在两个元素且它们的和等于给定的目标结果，则返回 true。
 示例 1：
   输入: root = [5,3,6,2,4,null,7], k = 9
   输出: true
@@ -54,7 +54,8 @@ bool findTarget(TreeNode* root, int k) {
   return false;
 }
 
-// 双指针法在二叉搜索树中的应用。左、右指针分别建立两个栈。指针左移、右移分别设置独立函数。
+// 双指针法在二叉搜索树中的应用。左、右指针分别建立两个栈。
+// 指针左移、右移分别设置独立函数。
 // 取元素是从栈顶取，然后当前结点node左移，或右移
 TreeNode* getNextLeft1(stack<TreeNode*>& st) {
   TreeNode* cur = st.top();
