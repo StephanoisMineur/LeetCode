@@ -1,7 +1,7 @@
 #include "head.h"
 /* 421. 数组中两个数的最大异或值
-给你一个整数数组 nums ，返回 nums[i] XOR nums[j] 的最大运算结果，其中 0 ≤ i ≤ j
-< n 。
+给你一个整数数组 nums ，返回 nums[i] XOR nums[j] 的最大运算结果，
+其中 0 ≤ i ≤ j < n 。
 示例 1：
   输入：nums = [3,10,5,25,2,8]
   输出：28

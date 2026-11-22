@@ -47,9 +47,11 @@ class MyCalendar {
   map<int, int> umap;
 };
 
-// map红黑树经典问题。插入和查询时间复杂度均为logn，自带lower_bound二分查找函数，不得使用通用形式
+// map红黑树经典问题。插入和查询时间复杂度均为logn，
+// map自带lower_bound二分查找函数，不得使用通用形式
 // lower_bound()返回第一个大于等于元素的下标，upper_bound()返回第一个大于元素的下标
-// 即将插入元素[start,end]，首先要根据start查到第一个大于等于其的区间it。若此时end超过了it->left，说明有冲突
+// 即将插入元素[start,end]，首先要根据start查到第一个大于等于其的区间it。
+// 若此时end超过了it->left，说明有冲突
 // 同理，it区间的前一区间，若start小于it->right，说明亦有冲突。
 // 无冲突则将左右区间，作为键值对存入map。并返回真
 class MyCalendar1 {

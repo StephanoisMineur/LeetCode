@@ -27,11 +27,14 @@ int mySqrt(int x) {
 }
 
 // 二分法，注意一些核心细节。考虑到x最小值是0，一般左边界下界left取0。事实上考虑x为0或1的情况，也可以取1
-// x最大值为INT_MAX，故有边界right上界一定是x，不得自作聪明取x/2。因为当x==1是right==0，直接跳过了答案所在范围
+// x最大值为INT_MAX，故有边界right上界一定是x，不得自作聪明取x/2。
+// 因为当x==1是right==0，直接跳过了答案所在范围
 // 鉴于mid可能为INT_MAX/2，其平方超过了INT_MAX，故要使用long long做临时存储
 // 答案要求平方根舍去小数部分，因此求的是第一个小于等于真实平方根的整数，也即第一个“不”大于真实平方根的整数
-// 二分法使用upper_bound逻辑，计算值小于等于target时，向右移动left，保证其为第一个大于真实平方根的整数，此时right即为答案。
-// 不得使用lower_bound逻辑，此时left为第一个大于等于真实平方根的整数，当等于时left是答案，大于时right才是答案，不唯一
+// 二分法使用upper_bound逻辑，计算值小于等于target时，向右移动left，
+// 保证其为第一个大于真实平方根的整数，此时right即为答案。
+// 不得使用lower_bound逻辑，此时left为第一个大于等于真实平方根的整数，
+// 当等于时left是答案，大于时right才是答案，不唯一
 int mySqrt2(int x) {
   int left = 0, right = x;
   while (left <= right) {

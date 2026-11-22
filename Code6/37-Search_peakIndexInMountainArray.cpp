@@ -50,7 +50,8 @@ int peakIndexInMountainArray1(vector<int>& arr) {
 }
 
 // 也可以认为中点的特性是arr[m-1]<arr[m]，只要满足，说明中点在更右侧，左边界右移
-// 因此，left含义是第一个不满足升序的位置。最终循环退出时必为right<left，则right为最后一个满足升序的位置，为答案
+// 因此，left含义是第一个不满足升序的位置。
+// 最终循环退出时必为right<left，则right为最后一个满足升序的位置，为答案
 int peakIndexInMountainArray2(vector<int>& arr) {
   int left = 1, right = arr.size() - 1;
   while (left <= right) {
