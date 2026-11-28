@@ -31,11 +31,11 @@ int peakIndexInMountainArray(vector<int>& arr) {
   return 0;
 }
 
-// 二分法。中点的特性是，arr[i]>arr[i+1]，若满足则一定在左面，若不满足，一定在右面。
-// 由于比较的是i和i+1，最终一步left==right时，有可能处于某一序列a<b>c中
-// 假定m落在a位，a<b不满足条件，left标志位右移至b，为答案
-// 也有可能m处于b位，b>c满足条件，right标志位左移至a，b不动。left为答案。
-// 因此，left标志代表第一次满足arr[i]>arr[i+1]，即山峰下降的起点
+// 二分查找峰值。比较中点 arr[m] 与 arr[m+1]：
+// 若 arr[m] > arr[m+1]，说明中点位于下降段，峰值在左侧（包括中点），令 right=m-1；
+// 若 arr[m] < arr[m+1]，说明中点位于上升段，峰值在右侧（不包括中点），令 left=m+1。
+// 循环结束时，left 标记第一次进入下降段的位置，即第一次满足 arr[m]>arr[m+1] 的位置。
+// 因此 left 即为山峰峰顶的下标。
 int peakIndexInMountainArray1(vector<int>& arr) {
   int left = 0, right = arr.size() - 2;
   while (left <= right) {
@@ -49,9 +49,12 @@ int peakIndexInMountainArray1(vector<int>& arr) {
   return left;
 }
 
-// 也可以认为中点的特性是arr[m-1]<arr[m]，只要满足，说明中点在更右侧，左边界右移
-// 因此，left含义是第一个不满足升序的位置。
-// 最终循环退出时必为right<left，则right为最后一个满足升序的位置，为答案
+// 也可以比较中点 arr[m] 与前一个元素 arr[m-1]：
+// 若 arr[m-1] < arr[m]，说明中点仍在上升段，峰值在右侧，令 left=m+1；
+// 若 arr[m-1] > arr[m]，说明中点已进入下降段，峰值在左侧（包括前一个位置），令 right=m-1。
+// 此时 left 是第一个不满足 arr[m-1]<arr[m] 的位置，即上升序列结束的位置。
+// 循环退出时必为 left>right，右边界 right 是最后一个满足 arr[m-1]<arr[m] 的位置。
+// 对山脉数组而言，right 即为峰顶下标。
 int peakIndexInMountainArray2(vector<int>& arr) {
   int left = 1, right = arr.size() - 1;
   while (left <= right) {

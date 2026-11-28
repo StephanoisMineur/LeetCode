@@ -1,9 +1,9 @@
 #include "head.h"
 /* 1122. 数组的相对排序
-给你两个数组，arr1 和 arr2，arr2 中的元素各不相同，arr2 中的每个元素都出现在
-arr1 中。
-对 arr1 中的元素进行排序，使 arr1 中项的相对顺序和 arr2 中的相对顺序相同。未在
-arr2 中出现过的元素需要按照升序放在 arr1 的末尾。
+给你两个数组，arr1 和 arr2，arr2 中的元素各不相同，
+arr2 中的每个元素都出现在 arr1 中。
+对 arr1 中的元素进行排序，使 arr1 中项的相对顺序和 arr2 中的相对顺序相同。
+未在 arr2 中出现过的元素需要按照升序放在 arr1 的末尾。
 示例 1：
   输入：arr1 = [2,3,1,3,2,4,6,7,9,2,19], arr2 = [2,1,4,3,9,6]
   输出：[2,2,2,1,4,3,3,9,6,7,19]
@@ -34,9 +34,11 @@ vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {
 }
 
 // 自定义排序。考察sort()、cmp、lambda函数的用法
-// 利用arr2构造哈希表，键是元素，值为其下标，供对比使用。sort()函数中比较函数x,y为真时x在前，为假时y在前
+// 利用arr2构造哈希表，键是元素，值为其下标，供对比使用。
+// sort()函数中比较函数x,y为真时x在前，为假时y在前
 // 若x、y均存在，则对比其下标。若x、y仅一方存在，则返回存在的一方靠前，若都不存在，则直接比较其值
-// 构建哈希表，时间空间均需要n。加之涉及排序。总体的时间复杂度O(mlogm+n)，空间复杂度O(logm+n)。
+// 构建哈希表，时间空间均需要n。加之涉及排序。
+// 总体的时间复杂度O(mlogm+n)，空间复杂度O(logm+n)。
 vector<int> relativeSortArray1(vector<int>& arr1, vector<int>& arr2) {
   unordered_map<int, int> umap;
   for (int i = 0; i < arr2.size(); i++)
@@ -51,10 +53,13 @@ vector<int> relativeSortArray1(vector<int>& arr1, vector<int>& arr2) {
   return arr1;
 }
 
-// 计数排序，鉴于arr1中最大数字才1000，设置每个数字出现的频率数组freq。遍历第一遍，得到该freq数组长度，即最大的数字是多少
-// 二次遍历，统计所有arr1中元素出现次数到freq内。三次遍历，遍历arr2，对其中每个元素x，分别对答案压入freq[x]次
+// 计数排序，鉴于arr1中最大数字才1000，设置每个数字出现的频率数组freq。
+// 遍历第一遍，得到该freq数组长度，即最大的数字是多少
+// 二次遍历，统计所有arr1中元素出现次数到freq内。
+// 三次遍历，遍历arr2，对其中每个元素x，分别对答案压入freq[x]次
 // 四次遍历，此时freq中仍有一些元素未清零，再次遍历，对剩余所有元素压入
-// 记upper是arr1中的最大数字，本题中小于1000。时间复杂度O(2m+n+upper)。空间复杂度O(upper)因为额外存储了freq数组
+// 记upper是arr1中的最大数字，本题中小于1000。
+// 时间复杂度O(2m+n+upper)。空间复杂度O(upper)因为额外存储了freq数组
 vector<int> relativeSortArray2(vector<int>& arr1, vector<int>& arr2) {
   int upper = 0;
   for (int i = 0; i < arr1.size(); i++)

@@ -27,7 +27,7 @@ int singleNonDuplicate(vector<int>& nums) {
 }
 
 // 有序数组，并要求时间复杂度O(logN)，则不可以使用传统异或方法。
-// 对于普通数组，记答案为分割点，其左侧nums[i]==nums[i+1]，i为偶数。或另一种表述nums[i]==nums[i-1]，i为奇数
+// 对普通数组，记答案为分割点，其左侧nums[i]==nums[i+1]，i为偶数。或另一种表述nums[i]==nums[i-1]，i为奇数
 // 显然，其右侧满足nums[i]==nums[i+1]，i为奇数。或另一种表述nums[i]==nums[i-1]，i为偶数
 // 左侧全部满足要求，无论奇偶，注意异或特性：
 // i为偶数时i+1=i^1，i为奇数时i-1=i^1。所以，只要满足nums[i]==nums[i^1]即向右查询

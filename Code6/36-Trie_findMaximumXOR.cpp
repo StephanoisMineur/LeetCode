@@ -126,11 +126,12 @@ int findMaximumXOR2(vector<int>& nums) {
   return x;
 }
 
-// 传统做法，哈希表。时间复杂度O(nlogC)。C是常数31。对于一个31位正整数，从高到底，依次检阅每一位k，是否可以取1
+// 传统做法，哈希表。时间复杂度O(nlogC)。C是常数31。
+// 对于一个31位正整数，从高到底，依次检阅每一位k，是否可以取1
 // 具体地，假定上一轮是否可以取的结果是x。那么本轮先假定其可以取，x_next=x<<1+1
 // 对于ai和aj两个元素的前缀，其结果前缀pre_x=pre_ai^pre_aj。那么必定有pre_aj=pre_x^pre_ai
 // 利用哈希表，提前存储该轮所有的pre_ai，若发现pre_x^pre_aj成立，则该位可以取1，x=x_next
-// 若该条件不成立，说明该位只能取0，则x =x_next - 1
+// 若该条件不成立，说明该位只能取0，则x = x_next - 1
 int findMaximumXOR1(vector<int>& nums) {
   int x = 0;
   for (int k = 30; k >= 0; k--) {

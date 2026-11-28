@@ -9,8 +9,8 @@ MagicDictionary() 初始化对象
 void buildDict(String[] dictionary) 使用字符串数组 dictionary
 设定该数据结构，dictionary 中的字符串互不相同 bool search(String searchWord)
 给定一个字符串 searchWord ，判定能否只将字符串中 一个
-字母换成另一个字母，使得所形成的新字符串能够与字典中的任一字符串匹配。如果可以，返回
-true ；否则，返回 false 。
+字母换成另一个字母，使得所形成的新字符串能够与字典中的任一字符串匹配。
+如果可以，返回 true ；否则，返回 false 。
 示例：
   输入
     ["MagicDictionary", "buildDict", "search", "search", "search", "search"]
@@ -92,7 +92,8 @@ class MagicDictionary {
 // 其次，考虑字典中存在ha和he。需要搜索ha是否符合题目要求时
 // 显然，ha虽然和ha不满足要求，但可以由he修改一次字母得来。
 // 因此搜索到a/e结点层级，该子结点存在与否，都没有意义。
-// 只要仍有一次修改机会，就要尝试修改。对children中所有存在结点(a/e)，且其不能是原本字母(a)，对剩余可能存在字母继续搜索，返回可行性。
+// 只要仍有一次修改机会，就要尝试修改。对children中所有存在结点(a/e)，且其不能是原本字母(a)，
+// 对剩余可能存在字母继续搜索，返回可行性。
 struct Trie1 {
   vector<Trie1*> children;
   bool isFinished;
